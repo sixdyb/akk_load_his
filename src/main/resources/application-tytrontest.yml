@@ -36,7 +36,7 @@ spring:
 
   redis:
     database: 0
-    host: 127.0.0.1
+    host: 10.0.100.150
     password:
     timeout: 3000ms
     lettuce:

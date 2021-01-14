@@ -2,7 +2,7 @@
 <included>
     <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
     <jmxConfigurator/>
-    <property name="LOG_FILE" value="/opt/log/akka_loadhis/test/"/>
+    <property name="LOG_FILE" value="/opt/akka_loadhis/log/"/>
     <!--定义日志文件的存储地址 勿在 LogBack 的配置中使用相对路径 -->
     <property name="LOG_HOME" value="${LOG_FILE:-${LOG_PATH:-${LOG_TEMP:-${java.io.tmpdir:-./tmp}}/}}"/>
     <!-- 最大保存历史日志天数 -->

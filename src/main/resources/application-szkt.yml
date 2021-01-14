@@ -1,0 +1,61 @@
+#queue.ppttable.histable
+loadhis:
+  pptqueues:
+  ppthisqueues: JREP_SZKT
+  hisqueues:
+  errorqueue: ERROR
+  errordiequeue: ERROR_DIE
+  unqtimequeue:
+  exportfile: /opt/icim_amoled/array/queuetxt/
+  message:
+    type: XML #JSON || XML
+    format: LINE
+    useunqupdate: true
+    usetimeupdate: false
+    ignorein: sequence #忽略哪些字段插入
+    count: 500
+  tableconfig:
+    proppath: /opt/akka_loadhis/conf/jrep_szkt.properties
+    redisconfig: false
+    ignoreCompareField: #忽略消息字段和db字段一致
+  exchange: akka
+  speed: 5
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver #org.postgresql.Driver
+    url: jdbc:mysql://121.37.171.183:3306/hisbztmppt?characterEncoding=utf8
+    username: root
+    password: mypassword
+    hikari:
+      maximum-pool-size: 300
+      minimum-idle: 150
+      max-lifetime: 1800000
+      idle-timeout: 180000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
+
+  redis:
+    database: 0
+    host: 127.0.0.1
+#    password: DCone7888#
+    timeout: 3000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+        max-wait: -1ms
+
+  rabbitmq:
+    host: 127.0.0.1
+    username: szkt
+    password: szkt
+    port: 5672
+    virtual-host: /
+
+logging:
+  config: classpath:logbackszkt/logback-dev.xml
+
+server:
+  port: 6062

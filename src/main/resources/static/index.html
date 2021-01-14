@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>History</title>
+    <link rel="stylesheet"
+          href="bootstrap/3.2.0/css/bootstrap.min.css">
+
+    <!-- ��ѡ��Bootstrap�����ļ���һ�㲻�����룩 -->
+    <link rel="stylesheet"
+          href="bootstrap/3.2.0/css/bootstrap-theme.min.css">
+
+    <link href="HubSpot-messenger/build/css/messenger-theme-future.css"
+          rel="stylesheet" media="screen" />
+    <link href="HubSpot-messenger/build/css/messenger.css"
+          rel="stylesheet" media="screen" />
+
+</head>
+<body>
+<div class="jumbotron">
+    <h1>History Management System</h1>
+    <p>历史数据管理系统</p>
+    <div>
+        <a id="f1ShowStatus" class="btn btn-primary btn-lg" role="button">显示当前状态</a>
+    </div>
+    <!--<form id="uploadForm" enctype="multipart/form-data">
+        <p>上传配置文件:</p><input id="file" type="file" name="file"/>
+    </form>
+    <div>
+        <a id="upload" class="btn btn-success btn-lg" role="button">上传</a>
+    </div>
+    <div>
+        <a id="review" class="btn btn-success btn-lg" role="button">预览</a>
+    </div>-->
+</div>
+
+<div class="col-md-10">
+    <table id="statusTbl" class="table table-hover table-bordered">
+        <thead>
+        <tr>
+            <th width="200px">队列名称</th>
+            <th width="200px">当前深度</th>
+            <th width="200px">安全级别</th>
+            <th width="200px">导出文件</th>
+            <th width="200px">抄送ERROR QUEUE</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<!-- <div class="well">...</div> -->
+<div class="col-md-10">
+    <div id="dealRtnMesg" class="alert alert-info alert-dismissible" role="alert">
+        <strong>抄送结果</strong>
+    </div>
+    <table id="dealErrorInfoTbl" class="table table-hover table-bordered">
+        <thead>
+        <tr>
+            <th class="col-md-1">序号</th>
+            <th class="col-md-1">是否成功</th>
+            <th>返回信息</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<script src="jQuery/jquery-1.11.1.min.js"></script>
+
+<!-- 最新的 Bootstrap 核心 JavaScript 文件 -->
+<script src="bootstrap/3.2.0/js/bootstrap.min.js"></script>
+<script src="bootstrap/bootbox/bootbox.js"></script>
+<script src="com/comJs/comFunction.js"></script>
+<script src="com/comJs/showSuccess.js"></script>
+<script src="com/comJs/showMessenger.js"></script>
+<script src="HubSpot-messenger/build/js/messenger.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

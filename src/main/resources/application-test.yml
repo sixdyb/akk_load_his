@@ -1,0 +1,62 @@
+#queue.ppttable.histable
+loadhis:
+  pptqueues:
+  ppthisqueues: TEST_INFO,TEST_INFO1,TEST_INFO2,TEST_INFO3,TEST_INFO4
+  hisqueues:
+  errorqueue: ERROR
+  errordiequeue: ERROR_DIE
+  unqtimequeue: UNQTIMEUPDATEPPT,UNQTIMEUPDATEHIS
+  exportfile: /opt/akka_loadhis/test/queuetxt/
+  message:
+    type: XML #JSON || XML
+    format: CAMEL
+    useunqupdate: false
+    usetimeupdate: true
+    ignorein:  #忽略哪些字段插入
+    count: 500
+  tableconfig:
+    proppath: /opt/akka_loadhis/conf/jrep_test.properties
+    redisconfig: false
+    ignoreCompareField: #比较字段
+  exchange: akka
+  speed: 5 #捞取速度数值越大则越慢 相对CPU消耗越少
+
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver #com.mysql.jdbc.Driver #org.postgresql.Driver
+    url: jdbc:postgresql://192.168.0.164:5432/postgres?characterEncoding=utf8
+    username: postgres
+    password: 123456
+    hikari:
+      maximum-pool-size: 2
+      minimum-idle: 2
+      max-lifetime: 1800000
+      idle-timeout: 180000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
+
+
+  redis:
+    database: 0
+    host: 192.168.1.151
+    password: daoda123
+    timeout: 3000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+        max-wait: -1ms
+
+  rabbitmq:
+    host: 192.168.0.164
+    username: guest
+    password: guest
+    port: 5672
+    virtual-host: /
+
+logging:
+  config: classpath:logbackarray/logback-dev.xml
+
+server:
+  port: 6063

@@ -1,0 +1,63 @@
+#queue.ppttable.histable
+loadhis:
+  pptqueues: RET_PRD_INFO_SHTC,RET_BOX_SHTC,RET_PRD_INDT,RET_MASK_TOOL
+  ppthisqueues: "RET_PALLET,RET_PRD_ABN,RET_BOX,RET_PRD_IN,RET_PRD_INFO,RET_WO,RET_BOX_XFR,RET_TOOL_ST,RET_SHIP_NOTICE,RET_TOOL_PT,\
+  RET_PRD_OUT,BIS_PATH,BIS_PATHI,BIS_DATA,BIS_OPE,BIS_TOOL,RET_WO_BOM,BIS_MDL_DEF,BIS_MTRL,BIS_CUS_LOC,BIS_BOM,BIS_LAYOT,BIS_LAYOT_LC,\
+  RET_SAMP_TPL_DEF,BIS_PAM,BIS_LAYOT_GL,BIS_PATH_SWH,BIS_MDL_GRD,BIS_M_ITEM,BIS_M_LABEL,BIS_STOCKER,RET_STOCKER_ST,RET_PRD_QS,BIS_RECIPE"
+  hisqueues:
+  errorqueue: ERROR
+  errordiequeue: ERROR_DIE
+  unqtimequeue: UNQTIMEUPDATEPPT,UNQTIMEUPDATEHIS
+  exportfile: /opt/akka_loadhis/array/queuetxt/
+  message:
+    type: JSON #JSON || XML
+    format: CAMEL
+    useunqupdate: true
+    usetimeupdate: false
+    ignorein:  #忽略哪些字段插入
+    count: 500
+  tableconfig:
+    proppath: /opt/akka_loadhis/conf/jrep_array.properties
+    redisconfig: false
+    ignoreCompareField: ope_tbl_name,error_cnt #忽略消息字段和db字段一致
+  exchange: akka
+  speed: 5
+
+spring:
+  datasource:
+    driver-class-name: oracle.jdbc.driver.OracleDriver #org.postgresql.Driver #com.mysql.jdbc.Driver #org.postgresql.Driver
+    url: jdbc:oracle:thin:@192.168.1.164:1521:daodadb
+    username: KTAHIS
+    password: KTAHIS
+    hikari:
+      maximum-pool-size: 300
+      minimum-idle: 150
+      max-lifetime: 1800000
+      idle-timeout: 180000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
+
+  redis:
+    database: 0
+    host: 192.168.1.151
+    password: daoda123
+    timeout: 3000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+        max-wait: -1ms
+
+  rabbitmq:
+    host: 192.168.1.151
+    username: guest
+    password: daoda123
+    port: 5672
+    virtual-host: array
+
+logging:
+  config: classpath:logbackarray/logback-dev.xml
+
+server:
+  port: 6062

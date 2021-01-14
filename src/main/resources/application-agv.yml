@@ -1,0 +1,62 @@
+
+loadhis: #要抄送的MQ队列名字
+  pptqueues: # ppt
+  ppthisqueues: BISDATA #这个下的既抄到PPT也会到his
+  hisqueues: #his
+  errorqueue: ERROR
+  errordiequeue: ERROR_DIE
+  unqtimequeue: UNQTIMEUPDATEPPT,UNQTIMEUPDATEHIS
+  exportfile: /opt/akka_loadhis/agv/queuetxt/
+  message:
+    type: JSON #JSON || XML MQ中消息是json试试xml
+    format: CAMEL #MQ中消息是驼峰式的还是下划线
+    useunqupdate: false
+    usetimeupdate: true #主键相同情况下，更新字段是时间类型还是数字
+    ignorein:  #忽略哪些字段插入
+    count: 300
+  tableconfig:
+    proppath: /opt/akka_loadhis/conf/jrep_agv.properties #唯一的配置文件 配置表对应关系
+    redisconfig: false
+    ignoreCompareField: #数据库与mq消息字段对比，比较字段是否一致
+  exchange: akka
+  speed: 5 #捞取速度数值越大则越慢 相对CPU消耗越少
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver #org.postgresql.Driver
+    url: jdbc:mysql://192.168.0.10:3306/bghis?characterEncoding=utf8
+    username: root
+    password: daoda
+    hikari:
+      maximum-pool-size: 2
+      minimum-idle: 2
+      max-lifetime: 1800000
+      idle-timeout: 180000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
+
+
+  redis:
+    database: 0
+    host: 192.168.1.151
+    password: daoda123
+    timeout: 3000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+        max-wait: -1ms
+
+  rabbitmq:
+    host: 114.215.147.202
+    username: tanliang
+    password: tanliang
+    port: 5672
+    virtual-host: /
+
+logging:
+  config: classpath:logbackagv/logback-dev.xml
+
+server:
+  port: 6064

@@ -1,29 +1,29 @@
 loadhis:
   pptqueues:
-  ppthisqueues: JREP_JN
+  ppthisqueues: JREP_TC
   hisqueues:
   errorqueue: ERROR
   errordiequeue: ERROR_DIE
   unqtimequeue: UNQTIMEUPDATEPPT,UNQTIMEUPDATEHIS
   exportfile: /opt/akka_loadhis/array/queuetxt/
   message:
-    type: XML #JSON || XML
-    format:  #MQ���������������������������������������CAMEL(��������?)
+    type: JSON #JSON || XML
+    format: CAMEL #MQ���������������������������������������CAMEL(��������?)
     useunqupdate: true
-    usetimeupdate: false
+    usetimeupdate: true
     ignorein:  #������������������������
     count: 500
   tableconfig:
-    proppath: /opt/akka_loadhis/conf/jrep_array.properties
+    proppath: D:/opt/akka_loadhis/conf/jrep_array.properties
     redisconfig: false
     ignoreCompareField:  #���������������������db��������?��?
-  exchange: akka
+  exchange: dc
   speed: 5 #����������������?���������������� ������CPU����?������?
 
 spring:
   datasource:
     driver-class-name: com.mysql.jdbc.Driver #org.postgresql.Driver
-    url: jdbc:mysql://10.0.100.150:3306/his_icim_dc?characterEncoding=utf8
+    url: jdbc:mysql://10.0.100.150:3306/mes_his?characterEncoding=utf8
     username: root
     password: Admin@123
     hikari:

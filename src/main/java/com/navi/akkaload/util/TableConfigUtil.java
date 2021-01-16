@@ -8,7 +8,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.io.FileInputStream;
-import java.io.IOException;
 import java.util.Properties;
 
 import static com.navi.akkaload.define.CommDefine.*;
@@ -27,13 +26,15 @@ public class TableConfigUtil {
 	private static final String PPT_SUFFIXES = ".PPT";
 	private static final String HIS_SUFFIXES = ".HIS";
 	private static final String TIME_SUFFIXES = ".TIME";
-	private static final String COMMON_TIME_FIELD = "commonTimeField";
+	private static final String COMMONTIMEFIELD = "commonTimeField";
+	private static final String COMMON_TIME_FIELD = "common_time_field";
+
 
 	public static void main(String[] args) {
-//		TableConfigUtil confUtil = new TableConfigUtil();
+		TableConfigUtil confUtil = new TableConfigUtil();
 //		confUtil.loadHistoryConfig = new LoadHistoryConfig();
 //		confUtil.loadHistoryConfig.setHistoryIniFile("d:/opt/icim/conf/jrep_1.properties");
-//		confUtil.getConfig("BIS_DATA");
+		confUtil.getConfig("BIS_DATA");
 	}
 
 	public TableConfig getConfig(String _opeTableName) {
@@ -85,7 +86,7 @@ public class TableConfigUtil {
 				_filePptTableName = hisProperties.getProperty(_opeTableName + PPT_SUFFIXES);
 				_fileHisTableName = hisProperties.getProperty(_opeTableName + HIS_SUFFIXES);
 				_tableTimeField = hisProperties.getProperty(_opeTableName + TIME_SUFFIXES);
-				_commonTimeField = hisProperties.getProperty(COMMON_TIME_FIELD);
+				_commonTimeField = hisProperties.getProperty(COMMONTIMEFIELD);
 				tableConfig.setOpeTableName(_opeTableName);
 				tableConfig.setPptTableName(_filePptTableName);
 				tableConfig.setHisTableName(_fileHisTableName);
@@ -93,6 +94,7 @@ public class TableConfigUtil {
 				if (_tableTimeField == null) {
 					tableConfig.setFieldTime(_commonTimeField);
 				}
+				tableConfig.setFieldTimeUnderLine(hisProperties.getProperty(COMMON_TIME_FIELD));
 
 				if (_filePptTableName != null && _fileHisTableName == null) {
 					tableConfig.setTransactionMode(TRANSATION_MODE_PPT);

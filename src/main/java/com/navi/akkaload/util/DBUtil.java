@@ -1,13 +1,11 @@
 package com.navi.akkaload.util;
 
-import com.mysql.jdbc.Util;
 import com.navi.akkaload.exception.LoadMainException;
 import com.navi.akkaload.history.ReadMessageService;
 import com.navi.akkaload.table.Column;
 import com.navi.akkaload.table.Table;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
-
 import org.dom4j.Element;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -21,7 +19,8 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static com.navi.akkaload.define.CommDefine.*;
+import static com.navi.akkaload.define.CommDefine.GET_DB_RECORD_CNT_ERROR;
+import static com.navi.akkaload.define.CommDefine.XML_NODE_TABLE_DBOPE_TIME_D;
 
 
 
@@ -212,7 +211,7 @@ public class DBUtil {
 
 	}
 
-	public Boolean dataIsNew(Element tableElement, Table table, String currentTime, String fieldTime,Connection connection)
+	public Boolean dataIsNew(Element tableElement, Table table, String currentTime, String fieldTime,String fieldTimeUnderLine,Connection connection)
 			throws LoadMainException {
 		PreparedStatement preparedStatement = null;
 		ResultSet rs = null;
@@ -220,7 +219,10 @@ public class DBUtil {
 			return false;
 		}
 		fieldTime = humpToLine(fieldTime);
-		StringBuffer sql = new StringBuffer("select "+fieldTime+" from ");
+		// 使用驼峰式的数据库字段
+//		StringBuffer sql = new StringBuffer("select "+fieldTime+" from ");
+		// 使用下划线的数据库字段
+		StringBuffer sql = new StringBuffer("select "+fieldTimeUnderLine+" from ");
 		sql.append(table.getSchema()+"."+table.getTableName());
 		String _and = " and ";
 		int rowCnt = 0;
@@ -377,6 +379,20 @@ public class DBUtil {
 		String dataType = column.getDataType();
 		Element columnElement = tableElement.element(lineToHump(column.getColumnName()
 				.toLowerCase()));
+
+		//下划线转驼峰
+		if(columnElement == null){
+			columnElement = tableElement.element(lineToHump(column.getColumnName()
+					.toLowerCase()));
+		}
+
+		//驼峰转下划线
+		if(columnElement == null){
+			columnElement = tableElement.element(humpToLine(column.getColumnName()
+					.toLowerCase()));
+		}
+
+
 		String value = STRING_EMPTY;
 		if (columnElement != null) {
 			value = columnElement.getTextTrim();
@@ -387,6 +403,7 @@ public class DBUtil {
 				}
 			}
 		}
+
 		int parameterIndex = index + 1;
 		if (lineToHump(XML_NODE_TABLE_DBOPE_TIME_D)
 				.equalsIgnoreCase(lineToHump(column.getColumnName()))) {

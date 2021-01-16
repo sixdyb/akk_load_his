@@ -1,17 +1,19 @@
 package com.navi.akkaload.service.ppthis;
 
-import akka.actor.*;
-import com.google.common.collect.Sets;
-import com.navi.akkaload.model.MsgResponse;
-import com.navi.akkaload.util.DBUtil;
-import com.rabbitmq.client.Channel;
-import com.rabbitmq.client.GetResponse;
+import akka.actor.AbstractActor;
+import akka.actor.ActorRef;
+import akka.actor.Props;
+import akka.actor.Terminated;
 import com.navi.akkaload.config.SpringContextHolder;
 import com.navi.akkaload.history.ReadMessageService;
+import com.navi.akkaload.model.MsgResponse;
 import com.navi.akkaload.service.QueueGroupDTO;
 import com.navi.akkaload.table.TableConfig;
+import com.navi.akkaload.util.DBUtil;
 import com.navi.akkaload.util.Json2XmlStrUtil;
 import com.navi.akkaload.util.TableConfigUtil;
+import com.rabbitmq.client.Channel;
+import com.rabbitmq.client.GetResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.dom4j.Document;
@@ -20,7 +22,9 @@ import org.dom4j.Element;
 import org.springframework.amqp.rabbit.connection.Connection;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import static com.navi.akkaload.define.CommDefine.*;
 

@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import javax.rmi.CORBA.Util;
 import javax.sql.DataSource;
 import java.math.BigDecimal;
 import java.sql.*;
@@ -403,6 +404,13 @@ public class DBUtil {
 				}
 			}
 		}
+
+		if("END_TIMESTAMP".equals(column.getColumnName())){
+			Timestamp currentTimestamp = new Timestamp(System.currentTimeMillis());
+			value= currentTimestamp.toString();
+		}
+
+
 
 		int parameterIndex = index + 1;
 		if (lineToHump(XML_NODE_TABLE_DBOPE_TIME_D)

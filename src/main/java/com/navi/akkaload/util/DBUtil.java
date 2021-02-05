@@ -410,7 +410,10 @@ public class DBUtil {
 			value= currentTimestamp.toString();
 		}
 
-
+		if("DB_TIMESTAMP".equals(column.getColumnName())){
+			Timestamp currentTimestamp = new Timestamp(System.currentTimeMillis());
+			value= currentTimestamp.toString();
+		}
 
 		int parameterIndex = index + 1;
 		if (lineToHump(XML_NODE_TABLE_DBOPE_TIME_D)

@@ -8,7 +8,6 @@ public class TableConfig {
 	private String pptTableName;
 	private String hisTableName;
 	private String fieldTime;
-	private String fieldTimeUnderLine;
 
 	public int getTransactionMode() {
 		return transactionMode;
@@ -48,13 +47,5 @@ public class TableConfig {
 
 	public void setFieldTime(String fieldTime) {
 		this.fieldTime = fieldTime;
-	}
-
-	public String getFieldTimeUnderLine() {
-		return fieldTimeUnderLine;
-	}
-
-	public void setFieldTimeUnderLine(String fieldTimeUnderLine) {
-		this.fieldTimeUnderLine = fieldTimeUnderLine;
 	}
 }

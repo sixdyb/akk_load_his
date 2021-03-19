@@ -4,9 +4,11 @@ import akka.actor.ActorRef;
 import akka.actor.ActorSystem;
 import akka.actor.Props;
 import com.navi.akkaload.service.QueueManager;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.PostConstruct;
+import java.time.Duration;
 
 /**
  * @Author: TanLiang
@@ -26,8 +28,8 @@ public class MainJob {
         ActorSystem actorSystem = ActorSystem.create("ActorSystem");
         ActorRef actorRef = actorSystem.actorOf(Props.create(QueueManager.class), "loadhisAct");
         actorRef.tell(new QueueManager.RequestTrackQueue("PPTHIS"),actorRef);
-        actorRef.tell(new QueueManager.RequestTrackQueue("PPT"),actorRef);
-        actorRef.tell(new QueueManager.RequestTrackQueue("HIS"),actorRef);
+//        actorRef.tell(new QueueManager.RequestTrackQueue("PPT"),actorRef);
+//        actorRef.tell(new QueueManager.RequestTrackQueue("HIS"),actorRef);
         actorRef.tell(new QueueManager.RequestTrackQueue("ERROR"),actorRef);
         //actorRef.tell(new QueueManager.RequestTrackQueue("UNQTIME"),actorRef);
 

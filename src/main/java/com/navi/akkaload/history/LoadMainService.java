@@ -244,13 +244,12 @@ public class LoadMainService implements ILoadMainService {
         String pptTableName = pptConfigUtil.getPptTableName();
         String hisTableName = pptConfigUtil.getHisTableName();
         String fieldTime = pptConfigUtil.getFieldTime();
-        String fieldTimeUnderLine = pptConfigUtil.getFieldTimeUnderLine();
         long costTime;
         switch (pptTransactionMode) {
             case TRANSATION_MODE_PPT:
                 log.info("Execute PPT SQL");
                 costTime = System.currentTimeMillis();
-                lRc = preparePptSql(message, pptTableName, pptInsertPstmt, pptUpdatePstmt, fieldTime,fieldTimeUnderLine);
+                lRc = preparePptSql(message, pptTableName, pptInsertPstmt, pptUpdatePstmt, fieldTime);
                 log.info("Execute PPT SQL OK, cost time " + (System.currentTimeMillis() - costTime) + "ms");
                 break;
 
@@ -264,7 +263,7 @@ public class LoadMainService implements ILoadMainService {
             case TRANSATION_MODE_BOTH_PPT_HIS:
                 log.info("Execute PPT and HIS SQL");
                 costTime = System.currentTimeMillis();
-                lRc = preparePptHisSql(message, pptTableName, hisTableName, pptInsertPstmt, pptUpdatePstmt, hisInsertPstmt, fieldTime,fieldTimeUnderLine);
+                lRc = preparePptHisSql(message, pptTableName, hisTableName, pptInsertPstmt, pptUpdatePstmt, hisInsertPstmt, fieldTime);
                 log.info("Execute PPT and HIS SQL OK, cost time " + (System.currentTimeMillis() - costTime) + "ms");
                 break;
 
@@ -276,7 +275,7 @@ public class LoadMainService implements ILoadMainService {
         return lRc;
     }
 
-    private long preparePptSql(AkkaMessageDTO message, String tableName, PreparedStatement insertPstmt, PreparedStatement updatePstmt, String fieldTime,String fieldTimeUnderLine) throws LoadMainException {
+    private long preparePptSql(AkkaMessageDTO message, String tableName, PreparedStatement insertPstmt, PreparedStatement updatePstmt, String fieldTime) throws LoadMainException {
 
         long return_code = _NORMAL;
 
@@ -300,7 +299,7 @@ public class LoadMainService implements ILoadMainService {
             // 把消息中存在同一批相同的去除
             Map<GetResponse, List<Element>> distinctElemMap = distinctSameKey(tableElement, null, fieldTime, keyColumnList, channel, responseList);
             // 判断哪些需要更新和插入
-            distinctDBExistKey(distinctElemMap, null, fieldTime,fieldTimeUnderLine, connection, channel, table, insertElem, updateElem, null, null, responseList);
+            distinctDBExistKey(distinctElemMap, null, fieldTime, connection, channel, table, insertElem, updateElem, null, null, responseList);
 
         }
         try {
@@ -367,7 +366,7 @@ public class LoadMainService implements ILoadMainService {
         return return_code;
     }
 
-    private long preparePptHisSql(AkkaMessageDTO message, String tableName, String hisTableName, PreparedStatement insertPstmt, PreparedStatement updatePstmt, PreparedStatement hisInsertPstmt, String fieldTime,String fieldTimeUnderLine) throws LoadMainException {
+    private long preparePptHisSql(AkkaMessageDTO message, String tableName, String hisTableName, PreparedStatement insertPstmt, PreparedStatement updatePstmt, PreparedStatement hisInsertPstmt, String fieldTime) throws LoadMainException {
         long return_code = _NORMAL;
         Map<GetResponse, List<Element>> tableElement = message.getMqAckMessageElem();
         Channel channel = message.getChannel();
@@ -395,7 +394,7 @@ public class LoadMainService implements ILoadMainService {
             // 把消息中存在同一批相同的去除
             Map<GetResponse, List<Element>> distinctElemMap = distinctSameKey(tableElement, historyPrimaryMap, fieldTime, keyColumnList, channel, responseList);
             // 判断哪些需要更新和插入
-            distinctDBExistKey(distinctElemMap, historyPrimaryMap, fieldTime,fieldTimeUnderLine, connection, channel, table, insertElem, updateElem, hisInsertElem, hisUpdateElem, responseList);
+            distinctDBExistKey(distinctElemMap, historyPrimaryMap, fieldTime, connection, channel, table, insertElem, updateElem, hisInsertElem, hisUpdateElem, responseList);
 
         }
 
@@ -660,7 +659,7 @@ public class LoadMainService implements ILoadMainService {
         return finalAckElemMap;
     }
 
-    private void distinctDBExistKey(Map<GetResponse, List<Element>> distinctElemMap, Map<String, List<Element>> historyPriMap, String fieldTime,String fieldTimeUnderLine, Connection connection, Channel channel, Table table, List<Element> insertElem, List<Element> updateElem, List<Element> hisInsertElem, List<Element> hisUpdateElem, List<GetResponse> responseList) {
+    private void distinctDBExistKey(Map<GetResponse, List<Element>> distinctElemMap, Map<String, List<Element>> historyPriMap, String fieldTime, Connection connection, Channel channel, Table table, List<Element> insertElem, List<Element> updateElem, List<Element> hisInsertElem, List<Element> hisUpdateElem, List<GetResponse> responseList) {
         // 判断哪些需要更新 哪些需要新增
         for (Map.Entry<GetResponse, List<Element>> listEntry : distinctElemMap.entrySet()) {
             GetResponse ack = listEntry.getKey();
@@ -680,7 +679,7 @@ public class LoadMainService implements ILoadMainService {
                     } else {
                         Element element = tableElement.element(fieldTime);
                         String timeTxt = element.getTextTrim();
-                        isNew = dBUtil.dataIsNew(tableElement, table, timeTxt, fieldTime, fieldTimeUnderLine,connection);
+                        isNew = dBUtil.dataIsNew(tableElement, table, timeTxt, fieldTime, connection);
                     }
                     // null 代表无记录
                     if (isNew == null) {

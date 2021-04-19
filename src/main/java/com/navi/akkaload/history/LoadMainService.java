@@ -416,6 +416,8 @@ public class LoadMainService implements ILoadMainService {
             loadHisUtil.send2ErrorQ(channel, hisInsertElem, hisTableName, null);
             log.error("抄送His插入报错，送入error", e);
         }
+        log.info("保存数据库消耗时间:"+(System.currentTimeMillis() - costTime)+" ms");
+        costTime = System.currentTimeMillis();
         try {
             preparePptUpdateSql(updateElem, table, updatePstmt, fieldTime, connection);
             loadHisUtil.send2UnqTimeQPpt(channel, updateElem);

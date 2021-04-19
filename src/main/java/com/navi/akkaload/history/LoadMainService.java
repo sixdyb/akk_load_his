@@ -397,7 +397,7 @@ public class LoadMainService implements ILoadMainService {
             distinctDBExistKey(distinctElemMap, historyPrimaryMap, fieldTime, connection, channel, table, insertElem, updateElem, hisInsertElem, hisUpdateElem, responseList);
 
         }
-
+        long costTime = System.currentTimeMillis();
         try {
             preparePptInsertSql(insertElem, table, insertPstmt);
             loadHisUtil.send2UnqTimeQPpt(channel, insertElem);
@@ -434,7 +434,7 @@ public class LoadMainService implements ILoadMainService {
             loadHisUtil.send2ErrorQ(channel, hisUpdateElem, hisTableName, null);
             log.error("抄送His插入报错，送入error", e);
         }
-
+        log.info("更新数据库消耗时间:"+(System.currentTimeMillis() - costTime)+" ms");
         for (GetResponse response : responseList) {
             try {
                 channel.basicAck(response.getEnvelope().getDeliveryTag(), false);

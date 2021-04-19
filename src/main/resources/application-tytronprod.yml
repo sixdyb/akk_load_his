@@ -8,7 +8,7 @@ loadhis:
   exportfile: /opt/akka_loadhis/array/queuetxt/
   message:
     type: JSON #JSON || XML
-    format: CAMEL #MQ���������������������������������������CAMEL(��������?)
+    format:  #MQ���������������������������������������CAMEL(��������?)
     useunqupdate: true
     usetimeupdate: true
     ignorein:  #������������������������
@@ -23,7 +23,7 @@ loadhis:
 spring:
   datasource:
     driver-class-name: com.mysql.jdbc.Driver #org.postgresql.Driver
-    url: jdbc:mysql://10.0.100.151:3306/mes_his?characterEncoding=utf8
+    url: jdbc:mysql://10.0.100.22:3306/mes_his?characterEncoding=utf8
     username: root
     password: Admin@123
     hikari:

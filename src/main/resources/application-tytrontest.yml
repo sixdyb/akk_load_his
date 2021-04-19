@@ -14,7 +14,7 @@ loadhis:
     ignorein:  #������������������������
     count: 500
   tableconfig:
-    proppath: D:/opt/akka_loadhis/conf/jrep_array.properties
+    proppath: /opt/akka_loadhis/conf/jrep_array.properties
     redisconfig: false
     ignoreCompareField:  #���������������������db��������?��?
   exchange: dc
@@ -36,7 +36,7 @@ spring:
 
   redis:
     database: 0
-    host: 10.0.100.150
+    host: localhost
     password:
     timeout: 3000ms
     lettuce:
@@ -47,7 +47,7 @@ spring:
         max-wait: -1ms
 
   rabbitmq:
-    host: 127.0.0.1
+    host: localhost
     username: guest
     password: guest
     port: 5672

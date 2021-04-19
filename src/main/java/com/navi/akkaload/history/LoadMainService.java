@@ -437,7 +437,9 @@ public class LoadMainService implements ILoadMainService {
 
         for (GetResponse response : responseList) {
             try {
+                long costTime1 = System.currentTimeMillis();
                 channel.basicAck(response.getEnvelope().getDeliveryTag(), false);
+                log.info("ACK消耗时间, cost time " + (System.currentTimeMillis() - costTime1) + "ms");
             } catch (IOException e) {
                 log.error(e.getMessage());
             }

@@ -1,0 +1,60 @@
+loadhis:
+  pptqueues:
+  ppthisqueues: JREP_TC
+  hisqueues:
+  errorqueue: ERROR
+  errordiequeue: ERROR_DIE
+  unqtimequeue: UNQTIMEUPDATEPPT,UNQTIMEUPDATEHIS
+  exportfile: /opt/akka_loadhis/array/queuetxt/
+  message:
+    type: JSON #JSON || XML
+    format: #MQ���������������������������������������CAMEL(��������?)
+    useunqupdate: true
+    usetimeupdate: true
+    ignorein:  #������������������������
+    count: 500
+  tableconfig:
+    proppath: /opt/akka_loadhis/conf/jrep_array.properties
+    redisconfig: false
+    ignoreCompareField:  #���������������������db��������?��?
+  exchange: dc
+  speed: 1 #����������������?���������������� ������CPU����?������?
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver #org.postgresql.Driver
+    url: jdbc:mysql://10.26.18.20:3306/mes_his?characterEncoding=utf8
+    username: root
+    password: Admin@123
+    hikari:
+      maximum-pool-size: 2
+      minimum-idle: 2
+      max-lifetime: 1800000
+      idle-timeout: 180000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
+
+  redis:
+    database: 0
+    host: 10.26.18.20
+    password:
+    timeout: 3000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+        max-wait: -1ms
+
+  rabbitmq:
+    host: 10.26.18.20
+    username: guest
+    password: guest
+    port: 5672
+    virtual-host: /
+
+logging:
+  config: classpath:logbacktest/logback-dev.xml
+
+server:
+  port: 6062

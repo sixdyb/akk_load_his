@@ -4,7 +4,6 @@ import akka.actor.AbstractActor;
 import akka.actor.ActorRef;
 import akka.actor.Props;
 import akka.actor.Terminated;
-import com.google.common.collect.Sets;
 import com.navi.akkaload.model.MsgResponse;
 import com.navi.akkaload.util.DBUtil;
 import com.rabbitmq.client.Channel;
@@ -25,7 +24,6 @@ import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import static com.navi.akkaload.define.CommDefine.*;
 

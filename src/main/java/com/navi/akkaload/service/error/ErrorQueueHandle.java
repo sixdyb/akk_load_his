@@ -4,7 +4,6 @@ import akka.actor.AbstractActor;
 import akka.actor.ActorRef;
 import akka.actor.Props;
 import akka.actor.Terminated;
-import com.google.common.collect.Sets;
 import com.navi.akkaload.config.SpringContextHolder;
 import com.navi.akkaload.history.ReadMessageService;
 import com.navi.akkaload.model.MsgResponse;
@@ -25,7 +24,6 @@ import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import static com.navi.akkaload.define.CommDefine.*;

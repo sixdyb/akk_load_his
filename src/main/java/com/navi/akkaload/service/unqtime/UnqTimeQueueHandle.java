@@ -14,7 +14,6 @@ import com.navi.akkaload.service.QueueGroupDTO;
 import com.navi.akkaload.table.TableConfig;
 import com.navi.akkaload.util.TableConfigUtil;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.dom4j.Document;
 import org.dom4j.DocumentHelper;
 import org.dom4j.Element;

@@ -4,6 +4,7 @@ import akka.actor.AbstractActor;
 import akka.actor.Props;
 import com.navi.akkaload.exception.LoadMainException;
 import com.navi.akkaload.model.MsgResponse;
+import com.navi.akkaload.util.DBUtil;
 import com.navi.akkaload.util.LoadHisUtil;
 import com.rabbitmq.client.Channel;
 import com.rabbitmq.client.GetResponse;
@@ -13,7 +14,6 @@ import com.navi.akkaload.service.AkkaMessageDTO;
 import com.navi.akkaload.table.Column;
 import com.navi.akkaload.table.Table;
 import com.navi.akkaload.table.TableConfig;
-import com.navi.akkaload.util.DBUtil;
 import com.navi.akkaload.util.TableConfigUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -23,11 +23,9 @@ import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static com.navi.akkaload.define.CommDefine.PPTHIS_TYPE;
 import static com.navi.akkaload.define.CommDefine.PPT_TYPE;
 
 /**

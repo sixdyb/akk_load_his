@@ -2,7 +2,7 @@
 
 <configuration debug="true">
 
-    <include resource="logbacklcm/logback-base.xml" />
+    <include resource="logbacktest/logback-base.xml" />
     <!-- 日志输出级别 -->
     <root level="TEST">
         <appender-ref ref="STDOUT"/>

@@ -8,21 +8,21 @@ loadhis:
   exportfile: /opt/akka_loadhis/array/queuetxt/
   message:
     type: JSON #JSON || XML
-    format: #MQ���������������������������������������CAMEL(��������?)
+    format:
     useunqupdate: true
     usetimeupdate: true
-    ignorein:  #������������������������
+    ignorein:
     count: 100
   tableconfig:
     proppath: /opt/akka_loadhis/conf/jrep_array.properties
     redisconfig: false
-    ignoreCompareField:  #���������������������db��������?��?
+    ignoreCompareField:
   exchange: dc
-  speed: 1 #����������������?���������������� ������CPU����?������?
+  speed: 1
 
 spring:
   datasource:
-    driver-class-name: com.mysql.jdbc.Driver #org.postgresql.Driver
+    driver-class-name: com.mysql.jdbc.Driver
     url: jdbc:mysql://10.31.143.20:3306/mes_his?characterEncoding=utf8
     username: root
     password: Admin@123

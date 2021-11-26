@@ -5,6 +5,7 @@ import akka.actor.ActorSystem;
 import akka.actor.Props;
 import com.navi.akkaload.service.QueueManager;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.DependsOn;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.PostConstruct;
@@ -16,6 +17,7 @@ import java.time.Duration;
  * @Date: Created in 09:53 2018-10-23
  */
 @Service
+@DependsOn("springContextHolder")
 public class MainJob {
 
     //@Autowired

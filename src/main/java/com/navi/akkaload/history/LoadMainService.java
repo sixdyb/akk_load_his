@@ -13,6 +13,7 @@ import com.navi.akkaload.table.TableConfig;
 import com.navi.akkaload.util.DBUtil;
 import com.navi.akkaload.util.LoadHisUtil;
 import com.navi.akkaload.util.TableConfigUtil;
+import com.navi.akkaload.util.TimeUtil;
 import com.rabbitmq.client.Channel;
 import com.rabbitmq.client.GetResponse;
 import lombok.extern.slf4j.Slf4j;
@@ -283,9 +284,25 @@ public class LoadMainService implements ILoadMainService {
         Channel channel = message.getChannel();
         Connection connection = message.getConnection();
 
-
         final Table table = dBUtil.getColumn(tableName, connection);
         List<Column> keyColumnList = table.getKeyColumnList();
+
+        //給db_timestamp賦值默認時間
+        if(table.getRealColumnList().stream()
+                .map(col -> col.getColumnName())
+                .filter(col -> "db_timestamp".equalsIgnoreCase(col))
+                .collect(Collectors.toList()).size()>0){
+            tableElement.values().forEach(list -> {
+                list.forEach(element -> {
+                    Element elem_db_timestamp = element.element("db_timestamp");
+                    if (elem_db_timestamp == null) {
+                        Element elem_err = element.addElement("db_timestamp");
+                        elem_err.addText(TimeUtil.getEvtTime());
+                    }
+                });
+            });
+        };
+
         List<Element> insertElem = new ArrayList<>();
         List<Element> updateElem = new ArrayList<>();
         List<GetResponse> responseList = new ArrayList<>();
@@ -343,7 +360,26 @@ public class LoadMainService implements ILoadMainService {
         ArrayList<Element> tempElemList = new ArrayList<>();
         ArrayList<GetResponse> tempResponseList = new ArrayList<>();
 
+
+
         final Table table = dBUtil.getColumn(tableName, connection);
+
+        //給db_timestamp賦值默認時間
+        if(table.getRealColumnList().stream()
+                .map(col -> col.getColumnName())
+                .filter(col -> "db_timestamp".equalsIgnoreCase(col))
+                .collect(Collectors.toList()).size()>0){
+            tableElement.values().forEach(list -> {
+                list.forEach(element -> {
+                    Element elem_db_timestamp = element.element("db_timestamp");
+                    if (elem_db_timestamp == null) {
+                        Element elem_err = element.addElement("db_timestamp");
+                        elem_err.addText(TimeUtil.getEvtTime());
+                    }
+                });
+            });
+        };
+
         tempResponseList.addAll(tableElement.keySet());
         tableElement.values().forEach(list -> tempElemList.addAll(list));
         try {
@@ -383,6 +419,24 @@ public class LoadMainService implements ILoadMainService {
         List<Element> hisInsertElem = new ArrayList<>();
         List<Element> hisUpdateElem = new ArrayList<>();
         List<GetResponse> responseList = new ArrayList<>();
+
+        //給db_timestamp賦值默認時間
+        if(table.getRealColumnList().stream()
+                .map(col -> col.getColumnName())
+                .filter(col -> "db_timestamp".equalsIgnoreCase(col))
+                .collect(Collectors.toList()).size()>0){
+            tableElement.values().forEach(list -> {
+                list.forEach(element -> {
+                    Element elem_db_timestamp = element.element("db_timestamp");
+                    if (elem_db_timestamp == null) {
+                        Element elem_err = element.addElement("db_timestamp");
+                        elem_err.addText(TimeUtil.getEvtTime());
+                    }
+                });
+            });
+        };
+
+
         if (keyColumnList == null || keyColumnList.size() <= 0) {
             List<Element> hisElemList = new ArrayList<>();
             tableElement.values().forEach(list -> hisElemList.addAll(list));
